@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://use.typekit.net/avm3ner.css">
+    <link rel="stylesheet" href="https://use.typekit.net/avm3ner.css">
+    <link rel="stylesheet" href="https://use.typekit.net/avm3ner.css">
+    <title>Binyomin Samuels Portfolio</title>
+</head>
+
+<body>
+
+    <header>
+        <a href="indext.html" class="logo"></a>
+        <nav>
+            <a href="indext.html">Home</a>
+
+            <div class="dropdown">
+                <button class="dropbtn">Projects</button>
+                <div class="dropdown-content">
+                    <a href="Featured Projects.html">Featured Projects</a>
+                    <a href="Book Covers.html">Book Covers</a>
+                    <a href="Artistic Work.html">Artistic Work</a>
+                    <a href="Branding Project.html">Branding Projects</a>
+                </div>
+            </div>
+
+            </div>
+
+            <a href="Resume.html">Resume</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="two_columns">
+            <div class="backround_bio">
+
+                <div class="bio_heading">
+                    <h3 class="bio_color bio_heading"> Hello, I'm Binyomin Samuels</h3>
+                </div>
+                <div class="bio_margin">
+                    <p class="bio_color bio_bottom">I am a student at the College of Staten Island majoring in
+                        communications design
+                        and digital media. I
+                        am currently interning as a digital designer for Project REACH. I love making and looking at
+                        art. I
+                        also like to cook.</p>
+                </div>
+            </div>
+
+            <div class="Header_center">
+                <div class="carousel">
+                    <div class="viewport">
+                        <div class="track">
+                            <a class="item" href="Book Covers.html"><img src="images/Front Book Cover Factory.png"
+                                    alt="Book Cover Thumbnail"></a>
+                            <a class="item" href="Featured Projects.html"><img src="images/Constructed Space.png"
+                                    alt="Featured Thumbnail"></a>
+                            <a class="item" href="Artistic Work.html"><img src="images/Artboard 1.png"
+                                    alt="Artistic works"></a>
+                            <a class="item" href="Branding Project.html"><img
+                                    src="images/Com-341_Binyomin-Samuels_Poster-1-copy-copy-2.png" alt="Branding"></a>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button class="arrow prev" aria-label="Previous slide">&lt;</button>
+                        <div class="dots">
+                            <button class="dot active" aria-label="Slide 1"></button>
+                            <button class="dot" aria-label="Slide 2"></button>
+                            <button class="dot" aria-label="Slide 3"></button>
+                            <button class="dot" aria-label="Slide 4"></button>
+                        </div>
+                        <button class="arrow next" aria-label="Next slide">&gt;</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+   
+
+
+
+    </main>
+
+
+    <footer>
+
+        <div class="two_columns center font_footer">
+            <div>
+                <p>
+                    Copyright © 2026 <br> Binyomin Samuels
+                </p>
+            </div>
+            <div>
+                <p>
+                    929-423-9366
+                    <br>
+                    Samuelsbinyomin@gmail.com
+                </p>
+                <a href="http://www.linkedin.com/in/binyomin-samuels-299797399" class="LinkedIn_Icon"></a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- paste the JavaScript here, at the bottom -->
+    <script>
+        const track = document.querySelector(".track");
+        const dots = document.querySelectorAll(".dot");
+        const prev = document.querySelector(".prev");
+        const next = document.querySelector(".next");
+        let current = 0;
+
+        function showSlide(i) {
+            current = (i + dots.length) % dots.length; // wraps around both directions
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dots.forEach(d => d.classList.remove("active"));
+            dots[current].classList.add("active");
+        }
+
+        dots.forEach((dot, i) => dot.addEventListener("click", () => showSlide(i)));
+        prev.addEventListener("click", () => showSlide(current - 1));
+        next.addEventListener("click", () => showSlide(current + 1));
+
+        // auto-advance every 4 seconds
+        setInterval(() => showSlide(current + 1), 4000);
+    </script>
+</body>
+
+</html>
